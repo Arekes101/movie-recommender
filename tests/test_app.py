@@ -49,4 +49,4 @@ def test_shows_posters(monkeypatch):
 
     app = recommend(monkeypatch, lambda *args, **kwargs: Reply())
     assert not app.exception
-    assert len(app.get("imgs")) == 5
+    assert len(app.get("image")) == 5
