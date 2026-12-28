@@ -29,8 +29,25 @@ TMDB_API_KEY = "your_key"
 
 Without a key, the app still recommends films but shows no posters.
 
-## Limitations
+## Test
 
-The code that built the similarity scores is not in this repository, so new films cannot be added yet.
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+## Changing the films
+
+Each film in `data/movies.pkl` has a list of lowercase, stemmed words taken from its story, genres, cast and director. After changing the films, run `python build_similarity.py` to score them again.
+
+The code that made the included scores is not in this repository. The script uses cosine similarity between word counts, which gives different results: most of the five recommendations change.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `app.py` | The page and the posters |
+| `recommender.py` | Loads the data and picks similar films |
+| `build_similarity.py` | Works out the scores |
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
