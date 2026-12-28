@@ -37,3 +37,16 @@ def test_still_recommends_when_tmdb_is_down(monkeypatch):
     app = recommend(monkeypatch, fail)
     assert not app.exception
     assert len([m for m in app.markdown if m.value.startswith("**")]) == 5
+
+
+def test_shows_posters(monkeypatch):
+    class Reply:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"poster_path": "/poster.jpg"}
+
+    app = recommend(monkeypatch, lambda *args, **kwargs: Reply())
+    assert not app.exception
+    assert len(app.get("image")) == 5

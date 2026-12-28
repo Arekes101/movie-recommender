@@ -54,5 +54,5 @@ if st.button("Recommend", type="primary"):
     for column, movie in zip(st.columns(RESULTS), picks.itertuples()):
         with column:
             if poster := fetch_poster(int(movie.movie_id)):
-                st.image(poster, use_container_width=True)
+                st.image(poster, width="stretch")
             st.markdown(f"**{movie.title}**")
