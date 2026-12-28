@@ -51,3 +51,7 @@ The code that made the included scores is not in this repository. The script use
 | `build_similarity.py` | Works out the scores |
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## License
+
+[MIT](LICENSE)
