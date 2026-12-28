@@ -1,19 +1,14 @@
 """Movie Recommender: pick a film and see the five most similar ones."""
 
 import os
-import pickle
-from pathlib import Path
 
-import joblib
-import numpy as np
-import pandas as pd
 import requests
 import streamlit as st
 
-DATA = Path(__file__).parent / "data"
+from recommender import RESULTS, load_movies, load_similarity, recommend
+
 TMDB_URL = "https://api.themoviedb.org/3/movie/{}"
 IMAGE_URL = "https://image.tmdb.org/t/p/w500{}"
-RESULTS = 5
 
 
 def tmdb_key() -> str | None:
@@ -27,11 +22,8 @@ def tmdb_key() -> str | None:
 
 
 @st.cache_resource
-def load_data() -> tuple[pd.DataFrame, np.ndarray]:
-    with open(DATA / "movies.pkl", "rb") as file:
-        movies = pd.DataFrame(pickle.load(file))
-    # Scores are stored as uint8 to keep the file small. Only their order matters here.
-    return movies, joblib.load(DATA / "similarity.pkl")
+def load_data():
+    return load_movies(), load_similarity()
 
 
 @st.cache_data(ttl=86_400, show_spinner=False)
@@ -46,11 +38,6 @@ def fetch_poster(movie_id: int) -> str | None:
     except requests.RequestException:
         return None
     return IMAGE_URL.format(path) if path else None
-
-
-def recommend(index: int, movies: pd.DataFrame, similarity: np.ndarray) -> pd.DataFrame:
-    order = np.argsort(similarity[index], kind="stable")[::-1]
-    return movies.iloc[[i for i in order if i != index][:RESULTS]]
 
 
 st.set_page_config(page_title="Movie Recommender", page_icon="🎬", layout="wide")
